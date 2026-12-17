@@ -4,9 +4,9 @@ Grove is an Obsidian theme with a graphite folder pane, quiet toolbars and tags 
 
 ## Install
 
-Download `theme.css` and `manifest.json` from the [latest release](https://github.com/Sickin/obsidian-grove/releases/latest). Place both in `.obsidian/themes/Grove/` and choose Grove in Appearance.
+**BRAT** — In [BRAT](https://github.com/TfTHacker/obsidian42-brat), choose **Add a beta theme** and enter `Sickin/obsidian-grove`. Select **Grove** in Settings → Appearance. BRAT tracks updates from the default branch. No GitHub token is required.
 
-For updates, replace both files with the new release assets. This private repository requires authenticated downloads. BRAT’s theme installer fetches files without authentication.
+**Manual installation** — Download `theme.css` and `manifest.json` from the [latest release](https://github.com/Sickin/obsidian-grove/releases/latest). Place both in `.obsidian/themes/Grove/` and choose Grove in Appearance. Replace both files together when updating manually.
 
 ## Setup
 
