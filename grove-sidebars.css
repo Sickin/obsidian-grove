@@ -1,0 +1,236 @@
+/* @settings
+name: Grove · Notes and workspace
+id: grove-workspace
+settings:
+  - id: grove-note-size
+    title: Note font size
+    description: Change Markdown notes in Live Preview, Source mode and Reading view. Default follows Appearance.
+    type: variable-select
+    default: var(--grove-base-size)
+    options:
+      - label: Follow Obsidian
+        value: var(--grove-base-size)
+      - 12px
+      - 13px
+      - 14px
+      - 15px
+      - 16px
+      - 17px
+      - 18px
+      - 19px
+      - 20px
+      - 21px
+      - 22px
+      - 24px
+      - 26px
+      - 28px
+      - 30px
+      - 32px
+  - id: grove-status-visible
+    title: Show status bar
+    description: Restore the desktop status bar with sync, property and word counts.
+    type: class-toggle
+    default: false
+*/
+body { --grove-base-size: var(--font-preferred-size); }
+.workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-reading-view) {
+  --font-preferred-size: var(--grove-note-size, var(--grove-base-size));
+}
+body:not(.is-mobile,.grove-status-visible) .status-bar { display: none; }
+
+/* @settings
+name: Grove · Sidebars
+id: grove-sidebars
+settings:
+  - id: grove-event-size
+    title: Calendar event title size
+    description: Short timeline blocks cap the size to fit their time slot.
+    type: variable-number-slider
+    format: px
+    default: 15
+    min: 12
+    max: 20
+    step: 1
+  - id: grove-event-tint
+    title: Calendar event tint
+    type: variable-number-slider
+    format: '%'
+    default: 6
+    min: 0
+    max: 16
+    step: 1
+  - id: grove-chat-size
+    title: Claudian message size
+    type: variable-number-slider
+    format: px
+    default: 16
+    min: 13
+    max: 22
+    step: 1
+  - id: grove-chat-leading
+    title: Claudian line height
+    type: variable-number-slider
+    default: 1.6
+    min: 1.3
+    max: 2
+    step: 0.05
+  - id: grove-chat-spacing
+    title: Claudian paragraph spacing
+    type: variable-number-slider
+    format: px
+    default: 13
+    min: 4
+    max: 22
+    step: 1
+*/
+body .workspace-split.mod-right-split :is(.calendar-notes-agenda-view,.claudian-container) {
+  --gs-accent: var(--grove-accent, #bd4045);
+  --gs-panel: #f8f8f7;
+  --gs-paper: #fff;
+  --gs-ink: #343437;
+  --gs-muted: #69696f;
+  --gs-rule: #e5e4e2;
+  --interactive-accent: var(--gs-accent);
+  --gs-tint: color-mix(in srgb, var(--gs-accent) 10%, var(--gs-paper));
+  --text-normal: var(--gs-ink);
+  --text-muted: var(--gs-muted);
+  --text-accent: var(--gs-accent);
+  --color-accent: var(--gs-accent);
+  --background-modifier-border: var(--gs-rule);
+  --background-primary: var(--gs-paper);
+  --background-secondary: var(--gs-panel);
+  --background-modifier-hover: color-mix(in srgb, var(--gs-ink) 6%, transparent);
+  color: var(--gs-ink);
+  background: var(--gs-panel);
+  font-family: var(--font-interface);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb,var(--gs-muted) 30%, transparent) transparent;
+}
+body.theme-dark .workspace-split.mod-right-split :is(.calendar-notes-agenda-view,.claudian-container) {
+  --gs-accent: var(--grove-accent, #f18480);
+  --gs-panel: #26262a;
+  --gs-paper: #2d2d31;
+  --gs-ink: #e7e5e2;
+  --gs-muted: #b3b2b8;
+  --gs-rule: #414146;
+}
+.mod-right-split .calendar-notes-agenda-view {
+  --gs-event: color-mix(in srgb, var(--gs-accent) var(--grove-event-tint, 6%), var(--gs-paper));
+  .calendar-notes-agenda-header { padding: 10px 12px; gap: 4px; }
+  .calendar-notes-agenda-list { padding: 9px 12px; gap: 7px; }
+  .calendar-notes-event-block { flex-shrink: 0; }
+  .calendar-notes-event-content { padding: 9px 11px; gap: 3px; }
+  .calendar-notes-event-accent { width: 3px; }
+  .calendar-notes-event-time { font-variant-numeric: tabular-nums; }
+  :is(.calendar-notes-event-location,.calendar-notes-tl-event-location) {
+    color: var(--gs-muted);
+    font-size: 11px;
+    min-width: 0;
+  }
+  :is(.calendar-notes-nav-btn,.calendar-notes-view-toggle-btn,.calendar-notes-refresh-btn) {
+    box-shadow: none;
+    background: transparent;
+    &:hover { background: var(--background-modifier-hover); }
+  }
+  .calendar-notes-agenda-date-label { font-weight: 650; letter-spacing: -.02em; }
+  .calendar-notes-today-badge { background: var(--gs-tint); color: var(--gs-accent); font-weight: 600; }
+  :is(.calendar-notes-event-block,.calendar-notes-timeline-event,.calendar-notes-allday-chip) {
+    background-color: var(--gs-event);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-accent) 9%, transparent);
+    border-radius: 8px;
+    &.is-past {
+      opacity: 1;
+      background-color: color-mix(in srgb, var(--gs-panel) 55%, var(--gs-paper));
+      box-shadow: inset 0 0 0 1px var(--gs-rule);
+      :is(.calendar-notes-event-title,.calendar-notes-tl-event-title) {
+        color: color-mix(in srgb, var(--gs-ink) 65%, var(--gs-muted));
+      }
+      .calendar-notes-event-accent { opacity: .6; }
+    }
+    &:hover { background-color: var(--gs-tint); filter: none; }
+  }
+  :is(.calendar-notes-event-title,.calendar-notes-tl-event-title) {
+    font-family: "Avenir Next", var(--font-interface);
+    font-weight: 600;
+  }
+  .calendar-notes-event-title { font-size: var(--grove-event-size, 15px); line-height: 1.3; }
+  .calendar-notes-tl-event-title { font-size: min(var(--grove-event-size, 15px), 15px); line-height: 1.15; }
+  .calendar-notes-timeline-grid { margin-block: 9px; }
+  .calendar-notes-timeline-event {
+    padding-block: 2px;
+    container: grove-slot / size;
+  }
+  /* The calendar positions each slot. Only wrap when the slot has room. */
+  @container grove-slot (min-height: 92px) {
+    .calendar-notes-tl-event-title {
+      font-size: var(--grove-event-size, 15px);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .calendar-notes-tl-event-location { white-space: normal; overflow-wrap: anywhere; }
+  }
+  .calendar-notes-timeline-event.is-past { border-left-color: color-mix(in srgb, var(--gs-accent) 58%, var(--gs-paper)); }
+  .calendar-notes-timeline-hour-label { color: var(--gs-muted); font-size: 11px; }
+  .calendar-notes-now-dot, .calendar-notes-now-line::after { background-color: var(--gs-accent); }
+  :is(.calendar-notes-join-btn,.calendar-notes-note-btn) { border-radius: 6px; }
+}
+.mod-right-split .claudian-container {
+  .claudian-chat-panel, .claudian-messages { background-color: var(--gs-panel); }
+  .claudian-messages { gap: 19px; }
+  .claudian-message-content {
+    font-family: "Avenir Next", var(--font-interface);
+    font-size: var(--grove-chat-size, 16px);
+    line-height: var(--grove-chat-leading, 1.6);
+    li + li { margin-block-start: .45em; }
+    :not(pre) > code { font-size: .87em; }
+    p:not(:last-child) { margin-block-end: var(--grove-chat-spacing, 13px); }
+    color: var(--gs-ink);
+    --link-color: var(--gs-accent);
+    --link-external-color: var(--gs-accent);
+  }
+  .claudian-message-user > .claudian-message-content {
+    background: color-mix(in srgb, var(--gs-accent) 14%, var(--gs-paper));
+    border-radius: 14px 14px 4px 14px;
+    padding: 10px 15px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-accent) 12%, transparent);
+  }
+  .claudian-input-wrapper {
+    --claudian-input-wrapper-radius: 14px;
+    --claudian-input-wrapper-border-color: var(--gs-rule);
+    box-shadow: 0 2px 7px rgb(0 0 0 / .035);
+    background: var(--gs-paper);
+    border-color: var(--gs-rule);
+    &:focus-within {
+      border-color: var(--gs-accent);
+      box-shadow: 0 0 0 2px var(--gs-tint);
+    }
+  }
+  .claudian-input-wrapper .claudian-composer-editor {
+    --claudian-composer-padding-top: 15px;
+    --claudian-composer-padding-inline: 16px;
+    --claudian-composer-padding-bottom: 6px;
+    font-size: 15px;
+    caret-color: var(--gs-accent);
+    .cm-content { caret-color: var(--gs-accent); }
+  }
+  .claudian-input-toolbar { padding: 5px 9px 8px; }
+  .claudian-input-nav-row { padding-bottom: 9px; }
+  .claudian-tab-badges { gap: 5px; }
+  button.claudian-tab-badge {
+    border-radius: 7px;
+    border-width: 1px;
+    box-shadow: none;
+  }
+  /* Preserve the plugin's action, review, streaming and error indicators. */
+  button.claudian-tab-badge-active:not(.claudian-tab-badge-review,.claudian-tab-badge-review-error,.claudian-tab-badge-action-required,.claudian-tab-badge-streaming) {
+    background: var(--gs-tint);
+    border-color: color-mix(in srgb,var(--gs-accent) 34%, transparent);
+    color: var(--gs-accent);
+  }
+  .claudian-input-nav-btn { color: var(--gs-muted); }
+  .claudian-composer-chip { background: var(--gs-tint); border-radius: 6px; }
+  .claudian-message-timestamp, .claudian-session-group-header { color: var(--gs-muted); }
+}

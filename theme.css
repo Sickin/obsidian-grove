@@ -1,0 +1,726 @@
+/* @settings
+name: Grove
+id: grove
+settings:
+  - id: grove-accent
+    title: Accent
+    type: variable-themed-color
+    format: hex
+    default-light: '#bd4045'
+    default-dark: '#f18480'
+  - id: grove-note-size
+    title: Note font size
+    description: Change Markdown notes in Live Preview, Source mode and Reading view. Default follows Appearance.
+    type: variable-select
+    default: var(--grove-base-size)
+    options:
+      - label: Follow Obsidian
+        value: var(--grove-base-size)
+      - 12px
+      - 13px
+      - 14px
+      - 15px
+      - 16px
+      - 17px
+      - 18px
+      - 19px
+      - 20px
+      - 21px
+      - 22px
+      - 24px
+      - 26px
+      - 28px
+      - 30px
+      - 32px
+  - id: grove-title-size
+    title: Note title size
+    type: variable-number-slider
+    format: px
+    min: 22
+    max: 52
+    step: 1
+    default: 35
+  - id: grove-h1-size
+    title: H1 size
+    type: variable-number-slider
+    format: px
+    min: 18
+    max: 48
+    step: 1
+    default: 29
+  - id: grove-h2-size
+    title: H2 size
+    type: variable-number-slider
+    format: px
+    min: 16
+    max: 40
+    step: 1
+    default: 23
+  - id: grove-h3-size
+    title: H3 size
+    type: variable-number-slider
+    format: px
+    min: 14
+    max: 36
+    step: 1
+    default: 19
+  - id: grove-width
+    title: Readable line width
+    type: variable-number-slider
+    format: px
+    min: 480
+    max: 1000
+    step: 10
+    default: 680
+  - id: grove-leading
+    title: Line height
+    type: variable-number-slider
+    min: 1.3
+    max: 2
+    step: 0.01
+    default: 1.65
+  - id: grove-native-tags
+    title: Keep tags inside Properties
+    description: Use the standard tags row instead of pills under the title.
+    type: class-toggle
+    default: false
+  - id: grove-square
+    title: Square checkboxes
+    type: class-toggle
+    default: false
+  - id: grove-underlines
+    title: Underline links
+    type: class-toggle
+    default: false
+  - id: grove-neutral
+    title: Match Notebook Navigator folders to the note list
+    type: class-toggle
+    default: false
+  - id: grove-hide-counts
+    title: Hide Notebook Navigator counts
+    type: class-toggle
+    default: false
+  - id: grove-compact-headings
+    title: Compact heading spacing
+    description: Reduce gaps around headings in Live Preview and Reading view.
+    type: class-toggle
+    default: true
+  - id: grove-minimal
+    title: Minimal toolbar
+    description: Soften inactive tabs and use smaller toolbar icons.
+    type: class-toggle
+    default: true
+  - id: grove-quiet-tabs
+    title: Fade inactive note tabs
+    description: Restore full contrast when the pointer or keyboard focus enters the tab strip.
+    type: class-toggle
+    default: false
+  - id: grove-light-header
+    title: Match top strip to the note list
+    description: Leave the top of the folder pane light in the light theme.
+    type: class-toggle
+    default: false
+  - id: grove-hide-status
+    title: Hide status bar
+    description: Hide the desktop footer with word counts and plugin indicators.
+    type: class-toggle
+    default: true
+  - id: grove-levels
+    title: Heading level indicators
+    description: Show H1–H6 in the margin of wide notes.
+    type: class-toggle
+    default: true
+  - id: grove-compact-previews
+    title: Compact note previews
+    description: Limit Notebook Navigator previews to two lines. Set preview rows to two in Navigator for matching row heights.
+    type: class-toggle
+    default: true
+  - id: grove-show-mentions
+    title: Show backlinks below notes
+    description: Keep Obsidian’s embedded backlinks visible when enabled in the Backlinks plugin.
+    type: class-toggle
+    default: false
+  - id: grove-light-footer
+    title: Match vault footer to the note list
+    description: Use a full-width footer instead of following the folder pane.
+    type: class-toggle
+    default: false
+*/
+body.theme-light {
+  --background-primary: #fff;
+  --background-secondary: #f8f8f7;
+  --text-normal: #343437;
+  --text-muted: #69696f;
+  --background-modifier-border: #e7e6e4;
+  --grove-accent: #bd4045;
+  --grove-chip: #f2f1ef;
+  --grove-graphite: #303035;
+}
+body.theme-dark {
+  --background-primary: #2d2d31;
+  --background-secondary: #26262a;
+  --text-normal: #e7e5e2;
+  --text-muted: #b3b2b8;
+  --background-modifier-border: #414146;
+  --grove-accent: #f18480;
+  --grove-chip: #414145;
+  --grove-graphite: #202024;
+}
+body {
+  --grove-base-size: var(--font-preferred-size);
+  --grove-selection: color-mix(in srgb, var(--grove-accent) 12%, var(--background-secondary));
+  --link-color: var(--grove-accent);
+  --link-unresolved-color: var(--grove-accent);
+  --link-external-color: var(--grove-accent);
+  --collapse-icon-color-collapsed: var(--text-muted);
+  --text-accent: var(--grove-accent);
+  --text-accent-hover: color-mix(in srgb, var(--grove-accent) 80%, var(--text-normal));
+  --interactive-accent: var(--grove-accent);
+  --interactive-accent-hover: var(--text-accent-hover);
+  --text-selection: color-mix(in srgb, var(--grove-accent) 22%, transparent);
+  --font-text-theme: "Avenir Next", Avenir, system-ui;
+  --file-line-width: var(--grove-width, 680px);
+  --line-height-normal: var(--grove-leading, 1.65);
+  --inline-title-size: 2em;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.25;
+  --inline-title-margin-bottom: .55rem;
+  --h1-size: 1.72em;
+  --h2-size: 1.36em;
+  --h3-size: 1.16em;
+  --h2-weight: 700;
+  --heading-spacing: 1.45em;
+  --link-decoration: none;
+  --link-external-decoration: none;
+  --checkbox-radius: 50%;
+  --checkbox-border-color: var(--grove-accent);
+  --checkbox-color: var(--grove-accent);
+  --tag-radius: 1em;
+  --tag-background: var(--grove-chip);
+  --tag-color: var(--text-muted);
+  --tag-size: .82em;
+  --blockquote-border-color: var(--grove-accent);
+  --nav-item-background-active: var(--grove-selection);
+  --metadata-border-width: 0;
+  --metadata-divider-width: 0;
+  --metadata-gap: 2px;
+  --metadata-label-width: 9em;
+  --metadata-label-text-color: var(--text-muted);
+  --metadata-label-font-size: var(--font-ui-small);
+  --metadata-input-font-size: var(--font-ui-small);
+  --metadata-padding: 0;
+  --divider-width: 1px;
+  --status-bar-background: var(--background-primary);
+  --status-bar-border-width: 0;
+}
+body.theme-dark { --text-on-accent: #242428; }
+body.grove-square { --checkbox-radius: 4px; }
+body.grove-underlines { --link-decoration: underline; --link-external-decoration: underline; }
+.inline-title, .markdown-rendered :is(h1,h2), .cm-header-1, .cm-header-2 { letter-spacing: -.035em; }
+.image-embed img { border-radius: 7px; }
+.markdown-source-view, .markdown-reading-view { --p-spacing: 1em; }
+.metadata-properties-heading { color: var(--text-muted); font: 550 var(--font-ui-small) var(--font-interface); }
+.metadata-properties-heading .collapse-indicator { opacity: 1; }
+.metadata-container .metadata-add-button { color: var(--text-muted); }
+
+/* Keep the original property controls and DOM order for editing. Only promote
+   the tags row inside a note, never in the sidebar or in raw YAML mode. */
+body:not(.grove-native-tags) :is(.is-live-preview, .markdown-preview-view).show-properties
+.metadata-container:not(.mod-error):has(.metadata-property[data-property-key="tags"]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 1em;
+
+  .metadata-content, .metadata-properties { display: contents !important; }
+  .metadata-properties-heading { align-self: flex-start; margin-inline-start: 18px; }
+  &.is-collapsed :is(.metadata-add-button,.metadata-show-source-button) { display: none; }
+  .metadata-property[data-property-key="tags"] {
+    display: flex;
+    order: -1;
+    margin-bottom: 6px;
+    background: transparent;
+    .metadata-property-key { display: none; }
+    .metadata-property-value { width: 100%; }
+    .multi-select-container { gap: 6px; }
+    .multi-select-pill {
+      padding-inline-end: 8px;
+      --pill-radius: 1em;
+      --pill-background: var(--grove-chip);
+      --pill-color: var(--text-muted);
+      --pill-padding-x: 9px;
+      --pill-padding-y: 3px;
+      font-size: var(--font-ui-small);
+    }
+    .multi-select-pill-content::before { content: "#"; }
+    @media (hover: hover) {
+      .multi-select-pill:not(:hover,:focus-within) .multi-select-pill-remove-button { display: none; }
+    }
+  }
+}
+
+/* Notebook Navigator owns pane geometry and virtualized row heights. */
+body .nn-split-container.nn-desktop {
+  --nn-theme-list-bg: var(--background-secondary);
+  --nn-theme-file-name-color: var(--text-normal);
+  --nn-theme-file-name-font-weight: 650;
+  --nn-theme-list-separator-color: color-mix(in srgb, var(--text-normal) 10%, transparent);
+  --nn-theme-list-group-header-color: var(--text-muted);
+  --grove-list-selection: color-mix(in srgb, var(--grove-accent) 10%, var(--background-secondary));
+  --nn-theme-file-preview-color: color-mix(in srgb, var(--text-muted) 95%, var(--background-secondary));
+  --nn-theme-file-date-color: var(--grove-accent);
+  --nn-theme-file-selected-bg: var(--grove-list-selection);
+  --nn-theme-file-selected-inactive-bg: var(--grove-list-selection);
+  --nn-theme-file-selected-date-color: var(--grove-accent);
+  --nn-theme-file-selected-inactive-date-color: var(--grove-accent);
+  --nn-theme-file-border-radius: 9px;
+  --nn-theme-navitem-border-radius: 7px;
+}
+body:not(.grove-neutral) .nn-split-container.nn-desktop .nn-navigation-pane {
+  --nn-theme-nav-bg: var(--grove-graphite);
+  --nn-theme-foreground: #e4e4e7;
+  --nn-theme-foreground-muted: #bdbdc5;
+  --nn-theme-foreground-faded: #a9a9b0;
+  --nn-theme-navitem-name-color: #e4e4e7;
+  --nn-theme-navitem-file-name-color: #e4e4e7;
+  --nn-theme-navitem-icon-color: #bdbdc5;
+  --nn-theme-navitem-chevron-color: #bdbdc5;
+  --nn-theme-navitem-count-color: #bdbdc5;
+  --nn-theme-navitem-hover-bg: #ffffff12;
+  --nn-theme-nav-separator-color: #73737c;
+  --nn-theme-divider-border-color: #ffffff26;
+  --nn-theme-header-button-icon-color: #bdbdc5;
+  /* Paint through the existing one-pixel divider without moving the splitter. */
+  border-right-color: transparent;
+  /* Resolve the mini calendar palette here, inside the graphite pane. */
+  --nn-theme-calendar-header-color: var(--nn-theme-foreground);
+  --nn-theme-calendar-weekday-color: var(--nn-theme-foreground-muted);
+  --nn-theme-calendar-week-color: var(--nn-theme-foreground-muted);
+  --nn-theme-calendar-day-in-month-color: var(--nn-theme-foreground);
+  --nn-theme-calendar-day-outside-month-color: var(--nn-theme-foreground-faded);
+  --nn-theme-calendar-weekend-bg: #ffffff0d;
+  --nn-theme-calendar-hover-bg: #ffffff20;
+  --nn-theme-calendar-day-today-color: #fff;
+  --nn-theme-calendar-day-today-bg: color-mix(in srgb, var(--grove-accent) 48%, var(--grove-graphite));
+  --nn-theme-calendar-day-active-border-color: var(--nn-selected-navitem-icon-color);
+  --nn-theme-calendar-note-indicator-color: var(--nn-theme-foreground-muted);
+  --nn-theme-calendar-unfinished-task-indicator-color: var(--nn-selected-navitem-icon-color);
+  /* Navigator resolves its selection variables before pane colors inherit. */
+  --nn-selected-navitem-bg-color: color-mix(in srgb,var(--grove-graphite) 87%,white);
+  --nn-selected-navitem-name-color: #fff;
+  --nn-selected-navitem-chevron-color: #d4d4db;
+  --nn-selected-navitem-icon-color: color-mix(in srgb,var(--grove-accent) 60%,white);
+  --nn-selected-navitem-count-color: var(--nn-selected-navitem-icon-color);
+  --nn-selected-file-name-color: #fff;
+  --nn-theme-navitem-selected-icon-color: var(--nn-selected-navitem-icon-color);
+  background-color: var(--grove-graphite);
+  color: #e4e4e7;
+}
+/* Keep the month and year clear of the controls in narrow folder panes. */
+@container (max-width: 210px) {
+  body:not(.grove-neutral) .nn-split-container.nn-desktop .nn-navigation-pane .nn-navigation-calendar-header:has(.nn-navigation-calendar-nav) {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    height: auto;
+
+    .nn-navigation-calendar-nav {
+      position: static;
+      transform: none;
+      margin-inline: auto;
+    }
+    .nn-navigation-calendar-month { flex: none; }
+  }
+}
+body.grove-hide-counts .nn-navigation-pane .nn-navitem-count { display: none; }
+
+/* v0.2 defaults also work when Style Settings is absent. */
+body:is(.grove-compact-headings, :not(.css-settings-manager)) {
+  --heading-spacing: .9em;
+  .markdown-rendered :is(h1,h2,h3,h4,h5,h6) { margin-block-end: .52em; }
+  .is-live-preview .cm-line.HyperMD-header { padding-top: .22em; }
+  .is-live-preview .cm-line.HyperMD-header + .cm-line:has(> br:only-child):not(.cm-active) {
+    line-height: .78;
+  }
+}
+body:not(.is-mobile):is(.grove-hide-status, :not(.css-settings-manager)) .status-bar { display: none; }
+body:not(.is-mobile):is(.grove-minimal, :not(.css-settings-manager)) {
+  --tab-font-size: 12px;
+  --header-height: 34px;
+  --tab-outline-color: transparent;
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-focused-active: var(--text-normal);
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
+  :is(.view-header, .workspace-tab-header-container, .nn-header) {
+    --icon-size: 16px;
+    --icon-stroke: 1.65;
+    --icon-opacity: .74;
+  }
+  .view-header { border: 0; font-size: var(--font-ui-smaller); }
+  .workspace .mod-root .workspace-tab-header:not(.is-active,:hover,:focus-within) { opacity: .73; }
+  .mod-root .view-header-breadcrumb { color: var(--text-muted); font-weight: 400; }
+  @media (hover: hover) {
+    .mod-root .view-header:not(:hover,:focus-within) .view-actions .clickable-icon:not(:last-child,.is-active) {
+      opacity: 0;
+    }
+  }
+}
+body:not(.is-mobile) .workspace {
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--text-muted) 24%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--text-muted) 50%, transparent);
+  --scrollbar-bg: transparent;
+  :is(.cm-scroller,.markdown-preview-view,.nn-list-pane,.nn-navigation-pane) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb-bg) transparent;
+  }
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-thumb { border: 1px solid transparent; border-radius: 8px; }
+}
+body .nn-split-container.nn-desktop .nn-list-pane {
+  --nn-file-name-size: 15px;
+  --nn-file-name-size-mobile: 15px;
+}
+body:is(.grove-compact-previews, :not(.css-settings-manager)) .nn-desktop .nn-file-preview {
+  -webkit-line-clamp: min(2, var(--preview-rows, 1));
+}
+
+/* Keep level hints out of the text flow and away from the fold control. */
+@media screen and (min-width: 900px) {
+  body:not(.is-mobile):is(.grove-levels, :not(.css-settings-manager)) .workspace-leaf-content[data-type="markdown"] {
+    container-name: grove-note;
+    container-type: inline-size;
+  }
+  @container grove-note (min-width: 800px) {
+    :is(.is-live-preview .HyperMD-header, .markdown-preview-view .markdown-preview-section > div > :is(h1,h2,h3,h4,h5,h6)) {
+      position: relative;
+      &:is(h1,.HyperMD-header-1) { --grove-label: "H1"; }
+      &:is(h2,.HyperMD-header-2) { --grove-label: "H2"; }
+      &:is(h3,.HyperMD-header-3) { --grove-label: "H3"; }
+      &:is(h4,.HyperMD-header-4) { --grove-label: "H4"; }
+      &:is(h5,.HyperMD-header-5) { --grove-label: "H5"; }
+      &:is(h6,.HyperMD-header-6) { --grove-label: "H6"; }
+      &::before {
+        content: var(--grove-label);
+        white-space: nowrap;
+        width: max-content;
+        position: absolute;
+        inset-inline-end: calc(100% + 20px);
+        top: 50%;
+        transform: translateY(-42%);
+        font: 500 10px var(--font-interface);
+        letter-spacing: 0;
+        color: var(--text-faint);
+        pointer-events: none;
+      }
+    }
+  }
+}
+
+.workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-reading-view) {
+  --font-preferred-size: var(--grove-note-size, var(--grove-base-size));
+}
+
+/* Grove 0.3 · Keep the Backlinks sidebar available. */
+body:not(.grove-show-mentions) .workspace-leaf-content[data-type="markdown"] .embedded-backlinks {
+  display: none;
+}
+body:not(.is-mobile):is(.grove-minimal, :not(.css-settings-manager)) .workspace {
+  --tab-background-active: var(--background-primary);
+  --tab-outline-width: 0px;
+  --tab-radius-active: 6px;
+  --tab-curve: 0;
+  --tab-divider-color: transparent;
+  --tab-font-size: 12px;
+  .workspace-tab-header-container { border-bottom: 0; }
+  .workspace-tab-header:not(.is-active,:hover,:focus-within,.is-pinned) .workspace-tab-header-inner-close-button {
+    opacity: 0;
+  }
+  .workspace-tab-header.is-active .workspace-tab-header-inner-title { font-weight: 550; }
+  .workspace-tab-header:not(.is-active,:hover) .workspace-tab-header-inner-title { color: var(--text-muted); }
+}
+
+body.grove-quiet-tabs:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container:not(:hover,:focus-within) .workspace-tab-header:not(.is-active,.is-pinned) {
+  opacity: .35;
+}
+
+/* Keep the hierarchy independent of the body size, but allow enlarged text. */
+.workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view,.markdown-reading-view) {
+  --inline-title-size: max(1.6em, var(--grove-title-size, 35px));
+  --h1-size: max(1.4em, var(--grove-h1-size, 29px));
+  --h2-size: max(1.2em, var(--grove-h2-size, 23px));
+  --h3-size: max(1.05em, var(--grove-h3-size, 19px));
+  --code-background: color-mix(in srgb, var(--background-primary) 95%, #987857);
+  --code-radius: 8px;
+  --code-normal: var(--text-normal);
+  --code-keyword: var(--grove-accent);
+  --code-comment: var(--text-muted);
+  --code-string: color-mix(in srgb, var(--color-green) 53%, var(--text-normal));
+  --code-function: var(--color-purple);
+  .markdown-preview-view pre { padding: 14px 18px; border-radius: var(--code-radius); }
+  .cm-line.HyperMD-codeblock { padding-inline: 18px; }
+  .cm-line.HyperMD-codeblock-begin { border-radius: 8px 8px 0 0; padding-top: 10px; }
+  .cm-line.HyperMD-codeblock-end { border-radius: 0 0 8px 8px; padding-bottom: 10px; }
+  :is(.copy-code-button,.code-block-flair) { --icon-size: 14px; color: var(--text-muted); }
+}
+body .nn-split-container.nn-desktop .nn-list-group-header {
+  line-height: 1.25;
+  align-items: center;
+}
+body .nn-split-container.nn-desktop .nn-list-pane .nn-virtual-file-item::after {
+  --nn-separator-height: 1px;
+}
+
+/* Measure the visible folder column, without setting plugin geometry.
+   Retain the native footer in single-pane, stacked and unsupported layouts. */
+@supports (width: anchor-size(--grove-folders width)) {
+  body:not(.is-mobile,.grove-neutral,.grove-light-header) .workspace-split.mod-left-split:has(.workspace-leaf:not([style*="display: none"]) .nn-desktop:not(.nn-single-pane,.nn-orientation-vertical) .nn-navigation-pane) {
+    anchor-scope: --grove-folders;
+    isolation: isolate;
+    .nn-navigation-pane { anchor-name: --grove-folders; }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: anchor-size(--grove-folders width, 0px);
+      height: var(--header-height);
+      background: var(--grove-graphite);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .workspace-tabs.mod-top > .workspace-tab-header-container {
+      background: transparent;
+      .workspace-tab-header-inner { padding-inline: 4px; }
+      .workspace-tab-header.is-active .workspace-tab-header-inner {
+        background: #53535b;
+        --icon-color-focused: white;
+        .workspace-tab-header-inner-icon { color: white; }
+      }
+      --icon-color: #a5a5ae;
+      --icon-color-hover: #de7776;
+      --icon-color-active: var(--grove-accent);
+      --background-modifier-hover: #99999e33;
+      --icon-opacity: 1;
+    }
+  }
+  body:not(.is-mobile,.grove-neutral,.grove-light-footer) .workspace-split.mod-left-split:has(.workspace-leaf:not([style*="display: none"]) .nn-desktop:not(.nn-single-pane,.nn-orientation-vertical) .nn-navigation-pane) {
+    anchor-scope: --grove-folders;
+    background-color: var(--background-secondary);
+    padding-bottom: 40px;
+    .nn-navigation-pane { anchor-name: --grove-folders; }
+    .workspace-sidedock-vault-profile {
+      position: absolute;
+      inset-inline-start: 0;
+      bottom: 0;
+      width: anchor-size(--grove-folders width, 100%);
+      height: 40px;
+      box-sizing: border-box;
+      background-color: var(--grove-graphite);
+      --vault-profile-color: #eeeef1;
+      --text-muted: #cbcbd3;
+      --text-faint: #bdbdc5;
+      --icon-color: #cbcbd3;
+      --icon-color-hover: white;
+      --background-modifier-hover: #ffffff18;
+      color: var(--vault-profile-color);
+      border-color: transparent;
+      .workspace-drawer-vault-switcher { min-width: 0; }
+    }
+  }
+}
+/* @settings
+name: Grove · Sidebars
+id: grove-sidebars
+settings:
+  - id: grove-event-size
+    title: Calendar event title size
+    description: Short timeline blocks cap the size to fit their time slot.
+    type: variable-number-slider
+    format: px
+    default: 15
+    min: 12
+    max: 20
+    step: 1
+  - id: grove-event-tint
+    title: Calendar event tint
+    type: variable-number-slider
+    format: '%'
+    default: 6
+    min: 0
+    max: 16
+    step: 1
+  - id: grove-chat-size
+    title: Claudian message size
+    type: variable-number-slider
+    format: px
+    default: 16
+    min: 13
+    max: 22
+    step: 1
+  - id: grove-chat-leading
+    title: Claudian line height
+    type: variable-number-slider
+    default: 1.6
+    min: 1.3
+    max: 2
+    step: 0.05
+  - id: grove-chat-spacing
+    title: Claudian paragraph spacing
+    type: variable-number-slider
+    format: px
+    default: 13
+    min: 4
+    max: 22
+    step: 1
+*/
+body .workspace-split.mod-right-split :is(.calendar-notes-agenda-view,.claudian-container) {
+  --gs-accent: var(--grove-accent, #bd4045);
+  --gs-panel: #f8f8f7;
+  --gs-paper: #fff;
+  --gs-ink: #343437;
+  --gs-muted: #69696f;
+  --gs-rule: #e5e4e2;
+  --interactive-accent: var(--gs-accent);
+  --gs-tint: color-mix(in srgb, var(--gs-accent) 10%, var(--gs-paper));
+  --text-normal: var(--gs-ink);
+  --text-muted: var(--gs-muted);
+  --text-accent: var(--gs-accent);
+  --color-accent: var(--gs-accent);
+  --background-modifier-border: var(--gs-rule);
+  --background-primary: var(--gs-paper);
+  --background-secondary: var(--gs-panel);
+  --background-modifier-hover: color-mix(in srgb, var(--gs-ink) 6%, transparent);
+  color: var(--gs-ink);
+  background: var(--gs-panel);
+  font-family: var(--font-interface);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb,var(--gs-muted) 30%, transparent) transparent;
+}
+body.theme-dark .workspace-split.mod-right-split :is(.calendar-notes-agenda-view,.claudian-container) {
+  --gs-accent: var(--grove-accent, #f18480);
+  --gs-panel: #26262a;
+  --gs-paper: #2d2d31;
+  --gs-ink: #e7e5e2;
+  --gs-muted: #b3b2b8;
+  --gs-rule: #414146;
+}
+.mod-right-split .calendar-notes-agenda-view {
+  --gs-event: color-mix(in srgb, var(--gs-accent) var(--grove-event-tint, 6%), var(--gs-paper));
+  .calendar-notes-agenda-header { padding: 10px 12px; gap: 4px; }
+  .calendar-notes-agenda-list { padding: 9px 12px; gap: 7px; }
+  .calendar-notes-event-block { flex-shrink: 0; }
+  .calendar-notes-event-content { padding: 9px 11px; gap: 3px; }
+  .calendar-notes-event-accent { width: 3px; }
+  .calendar-notes-event-time { font-variant-numeric: tabular-nums; }
+  :is(.calendar-notes-event-location,.calendar-notes-tl-event-location) {
+    color: var(--gs-muted);
+    font-size: 11px;
+    min-width: 0;
+  }
+  :is(.calendar-notes-nav-btn,.calendar-notes-view-toggle-btn,.calendar-notes-refresh-btn) {
+    box-shadow: none;
+    background: transparent;
+    &:hover { background: var(--background-modifier-hover); }
+  }
+  .calendar-notes-agenda-date-label { font-weight: 650; letter-spacing: -.02em; }
+  .calendar-notes-today-badge { background: var(--gs-tint); color: var(--gs-accent); font-weight: 600; }
+  :is(.calendar-notes-event-block,.calendar-notes-timeline-event,.calendar-notes-allday-chip) {
+    background-color: var(--gs-event);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-accent) 9%, transparent);
+    border-radius: 8px;
+    &.is-past {
+      opacity: 1;
+      background-color: color-mix(in srgb, var(--gs-panel) 55%, var(--gs-paper));
+      box-shadow: inset 0 0 0 1px var(--gs-rule);
+      :is(.calendar-notes-event-title,.calendar-notes-tl-event-title) {
+        color: color-mix(in srgb, var(--gs-ink) 65%, var(--gs-muted));
+      }
+      .calendar-notes-event-accent { opacity: .6; }
+    }
+    &:hover { background-color: var(--gs-tint); filter: none; }
+  }
+  :is(.calendar-notes-event-title,.calendar-notes-tl-event-title) {
+    font-family: "Avenir Next", var(--font-interface);
+    font-weight: 600;
+  }
+  .calendar-notes-event-title { font-size: var(--grove-event-size, 15px); line-height: 1.3; }
+  .calendar-notes-tl-event-title { font-size: min(var(--grove-event-size, 15px), 15px); line-height: 1.15; }
+  .calendar-notes-timeline-grid { margin-block: 9px; }
+  .calendar-notes-timeline-event {
+    padding-block: 2px;
+    container: grove-slot / size;
+  }
+  /* The calendar positions each slot. Only wrap when the slot has room. */
+  @container grove-slot (min-height: 92px) {
+    .calendar-notes-tl-event-title {
+      font-size: var(--grove-event-size, 15px);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .calendar-notes-tl-event-location { white-space: normal; overflow-wrap: anywhere; }
+  }
+  .calendar-notes-timeline-event.is-past { border-left-color: color-mix(in srgb, var(--gs-accent) 58%, var(--gs-paper)); }
+  .calendar-notes-timeline-hour-label { color: var(--gs-muted); font-size: 11px; }
+  .calendar-notes-now-dot, .calendar-notes-now-line::after { background-color: var(--gs-accent); }
+  :is(.calendar-notes-join-btn,.calendar-notes-note-btn) { border-radius: 6px; }
+}
+.mod-right-split .claudian-container {
+  .claudian-chat-panel, .claudian-messages { background-color: var(--gs-panel); }
+  .claudian-messages { gap: 19px; }
+  .claudian-message-content {
+    font-family: "Avenir Next", var(--font-interface);
+    font-size: var(--grove-chat-size, 16px);
+    line-height: var(--grove-chat-leading, 1.6);
+    li + li { margin-block-start: .45em; }
+    :not(pre) > code { font-size: .87em; }
+    p:not(:last-child) { margin-block-end: var(--grove-chat-spacing, 13px); }
+    color: var(--gs-ink);
+    --link-color: var(--gs-accent);
+    --link-external-color: var(--gs-accent);
+  }
+  .claudian-message-user > .claudian-message-content {
+    background: color-mix(in srgb, var(--gs-accent) 14%, var(--gs-paper));
+    border-radius: 14px 14px 4px 14px;
+    padding: 10px 15px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-accent) 12%, transparent);
+  }
+  .claudian-input-wrapper {
+    --claudian-input-wrapper-radius: 14px;
+    --claudian-input-wrapper-border-color: var(--gs-rule);
+    box-shadow: 0 2px 7px rgb(0 0 0 / .035);
+    background: var(--gs-paper);
+    border-color: var(--gs-rule);
+    &:focus-within {
+      border-color: var(--gs-accent);
+      box-shadow: 0 0 0 2px var(--gs-tint);
+    }
+  }
+  .claudian-input-wrapper .claudian-composer-editor {
+    --claudian-composer-padding-top: 15px;
+    --claudian-composer-padding-inline: 16px;
+    --claudian-composer-padding-bottom: 6px;
+    font-size: 15px;
+    caret-color: var(--gs-accent);
+    .cm-content { caret-color: var(--gs-accent); }
+  }
+  .claudian-input-toolbar { padding: 5px 9px 8px; }
+  .claudian-input-nav-row { padding-bottom: 9px; }
+  .claudian-tab-badges { gap: 5px; }
+  button.claudian-tab-badge {
+    border-radius: 7px;
+    border-width: 1px;
+    box-shadow: none;
+  }
+  /* Preserve the plugin's action, review, streaming and error indicators. */
+  button.claudian-tab-badge-active:not(.claudian-tab-badge-review,.claudian-tab-badge-review-error,.claudian-tab-badge-action-required,.claudian-tab-badge-streaming) {
+    background: var(--gs-tint);
+    border-color: color-mix(in srgb,var(--gs-accent) 34%, transparent);
+    color: var(--gs-accent);
+  }
+  .claudian-input-nav-btn { color: var(--gs-muted); }
+  .claudian-composer-chip { background: var(--gs-tint); border-radius: 6px; }
+  .claudian-message-timestamp, .claudian-session-group-header { color: var(--gs-muted); }
+}
